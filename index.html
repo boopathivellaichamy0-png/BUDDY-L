@@ -490,17 +490,40 @@
         return;
       }
 
-      const replyToMatch = clean.match(/(?:^|\b)reply\s+to\s+(\S+)(?:\s+(.+))?$/i);
+      const replyToMatch = clean.match(/(?:^|\b)(?:reply\s+to|say\s+to|say)\s+(.+)$/i);
       if (replyToMatch) {
-        const recipient = replyToMatch[1].trim();
-        const rawMsg = (replyToMatch[2] || '').trim().replace(/^(?:saying|with|that)\s+/i, '').trim();
+        const remainder = replyToMatch[1].trim().replace(/^(?:that|saying|with)\s+/i, '').trim();
+        const isBareSay = /^say\s+/i.test(replyToMatch[0]) && !/^say\s+to\s+/i.test(replyToMatch[0]);
         const pronouns = ['him', 'her', 'them', 'this', 'that'];
-        const target = pronouns.includes(recipient.toLowerCase())
-          ? (app.activeNotif || app.contexts[0])
-          : app.contexts.find((c) => c.sender.toLowerCase().includes(recipient.toLowerCase()));
+        let target = null;
+        let rawMsg = remainder;
+
+        if (!isBareSay) {
+          const matchedCtx = app.contexts.find((c) => {
+            const full = c.sender.toLowerCase();
+            const first = full.split(' ')[0];
+            return remainder.toLowerCase().startsWith(full) || (first.length >= 3 && remainder.toLowerCase().startsWith(first + ' '));
+          });
+          if (matchedCtx) {
+            target = matchedCtx;
+            const full = matchedCtx.sender.toLowerCase();
+            const matchedLen = remainder.toLowerCase().startsWith(full) ? full.length : full.split(' ')[0].length;
+            rawMsg = remainder.slice(matchedLen).trim().replace(/^(?:saying|with|that)\s+/i, '').trim();
+          } else {
+            const firstTok = remainder.split(' ')[0].toLowerCase();
+            if (pronouns.includes(firstTok)) {
+              target = app.activeNotif || app.contexts[0];
+              rawMsg = remainder.slice(firstTok.length).trim();
+            } else {
+              target = app.activeNotif || app.contexts[0];
+            }
+          }
+        } else {
+          target = app.activeNotif || app.contexts[0];
+        }
 
         if (!target) {
-          await speak(`I don't have an active notification from ${recipient} to reply to.`);
+          await speak(`I don't have an active notification to reply to.`);
           if (isRunning()) setState('LISTENING_FOR_COMMAND');
           return;
         }
