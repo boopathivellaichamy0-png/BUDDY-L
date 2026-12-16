@@ -1,7 +1,7 @@
 {
   "id": "./",
-  "name": "PERSONAL VOICE ASSISTANT(L)",
-  "short_name": "Assistant L",
+  "name": "LOE",
+  "short_name": "LOE",
   "description": "Hands-free personal AI voice assistant with notification reading, Cactus AI tool calling, and voice replies.",
   "start_url": "./?source=pwa",
   "scope": "./",

@@ -9,7 +9,7 @@
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" href="./icon.svg" type="image/svg+xml" />
   <link rel="apple-touch-icon" href="./icon-192.png" />
-  <title>PERSONAL VOICE ASSISTANT(L)</title>
+  <title>LOE</title>
   <style>
     :root {
       --void-dark: #050814;
@@ -58,12 +58,29 @@
     }
 
     .app-title {
-      font-size: 19px;
-      font-weight: 600;
-      letter-spacing: 2.4px;
+      font-size: 36px;
+      font-weight: 800;
+      letter-spacing: 10px;
+      padding: 14px 26px 14px 36px;
+      border-radius: 18px;
+      background: var(--card-surface);
+      border: 1.5px solid rgba(0, 229, 255, 0.45);
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
       color: var(--text-primary);
       text-align: center;
     }
+    .loe-bar {
+      width: 82px;
+      height: 3px;
+      border-radius: 2px;
+      background: rgba(0, 229, 255, 0.8);
+      margin: 8px auto 0;
+    }
+    .loe-l { color: var(--cyan); }
+    .loe-o { color: var(--text-primary); }
+    .loe-e { color: var(--purple); }
 
     .orb-wrapper {
       position: relative;
@@ -280,7 +297,10 @@
   <main class="app-shell">
     <!-- 1. INITIAL SCREEN (title + START ENGINE + Download APK) -->
     <section id="initialScreen" class="initial-screen">
-      <div class="app-title">PERSONAL VOICE ASSISTANT(L)</div>
+      <div>
+        <div class="app-title"><span class="loe-l">L</span><span class="loe-o">O</span><span class="loe-e">E</span></div>
+        <div class="loe-bar"></div>
+      </div>
       <div class="orb-wrapper">
         <div class="orb-halo"></div>
         <div class="orb-ring"></div>
@@ -307,7 +327,7 @@
     <!-- 2. PERMISSION SETUP SCREEN -->
     <section id="permissionScreen" class="permission-screen hidden">
       <div class="eyebrow">PERMISSION SETUP</div>
-      <div style="font-size:20px;font-weight:600;">Authorize L to operate hands-free</div>
+      <div style="font-size:20px;font-weight:600;">Authorize LOE to operate hands-free</div>
       <div id="permissionList" style="display:flex;flex-direction:column;gap:10px;"></div>
       <div style="display:flex;gap:10px;margin-top:8px;">
         <button id="cancelPermBtn" class="btn-outline" style="flex:1;">Back</button>
@@ -317,7 +337,10 @@
 
     <!-- 3. ACTIVE ENGINE SCREEN (ONLY title + waveform/state + STOP ENGINE) -->
     <section id="activeScreen" class="active-screen hidden">
-      <div class="app-title" style="font-size:17px;">PERSONAL VOICE ASSISTANT(L)</div>
+      <div>
+        <div class="app-title" style="font-size:24px;padding:10px 20px 10px 28px;"><span class="loe-l">L</span><span class="loe-o">O</span><span class="loe-e">E</span></div>
+        <div class="loe-bar" style="width:54px;"></div>
+      </div>
 
       <div class="active-center">
         <div class="level-bars" aria-hidden="true">
