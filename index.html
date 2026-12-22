@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#050814" />
+  <meta name="theme-color" content="#000000" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
   <link rel="manifest" href="./manifest.webmanifest" />
@@ -12,8 +12,8 @@
   <title>LOE</title>
   <style>
     :root {
-      --void-dark: #050814;
-      --deep-surface: #0C1226;
+      --void-dark: #000000;
+      --deep-surface: #07070A;
       --card-surface: #121A35;
       --card-border: #23325B;
       --cyan: #00E5FF;
@@ -30,7 +30,11 @@
       margin: 0;
       min-height: 100vh;
       font-family: 'Segoe UI', Inter, system-ui, -apple-system, sans-serif;
-      background: linear-gradient(180deg, var(--void-dark) 0%, var(--deep-surface) 50%, var(--void-dark) 100%);
+      background-color: #000000;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 554 554'%3E%3Cg opacity='0.09'%3E%3Cpath fill='%23FFFFFF' d='M120,161 L164,161 L158,169 L158,311 L179,294 L179,281 L214,281 L214,319 L124,391 L126,387 L126,169 Z'/%3E%3Cpath fill='%23FFFFFF' fill-rule='evenodd' d='M247,161 L308,161 L321,175 L321,307 L274,342 L234,310 L234,175 Z M267,195 L287,195 L287,302 L267,286 Z'/%3E%3Cpath fill='%23FFFFFF' d='M338,161 L409,161 L429,174 L429,203 L395,203 L395,195 L375,195 L375,227 L408,227 L408,263 L375,263 L375,292 L398,310 L398,280 L429,280 L429,384 L433,388 L341,314 L343,311 L343,169 Z'/%3E%3C/g%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: center center;
+      background-size: min(92vw, 460px) auto;
       color: var(--text-primary);
       display: flex;
       justify-content: center;
@@ -57,30 +61,15 @@
       text-align: center;
     }
 
-    .app-title {
-      font-size: 36px;
-      font-weight: 800;
-      letter-spacing: 10px;
-      padding: 14px 26px 14px 36px;
-      border-radius: 18px;
-      background: var(--card-surface);
-      border: 1.5px solid rgba(0, 229, 255, 0.45);
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      color: var(--text-primary);
-      text-align: center;
+    .app-logo-mark {
+      display: block;
+      width: 172px;
+      height: auto;
+      margin: 0 auto;
     }
-    .loe-bar {
-      width: 82px;
-      height: 3px;
-      border-radius: 2px;
-      background: rgba(0, 229, 255, 0.8);
-      margin: 8px auto 0;
+    .app-logo-mark.compact {
+      width: 112px;
     }
-    .loe-l { color: var(--cyan); }
-    .loe-o { color: var(--text-primary); }
-    .loe-e { color: var(--purple); }
 
     .orb-wrapper {
       position: relative;
@@ -100,7 +89,7 @@
       position: absolute;
       inset: 14px;
       border-radius: 50%;
-      border: 1.5px solid rgba(139, 92, 246, 0.55);
+      border: 1.5px solid rgba(255, 255, 255, 0.32);
     }
 
     .start-orb-btn {
@@ -108,9 +97,9 @@
       width: 182px;
       height: 182px;
       border-radius: 50%;
-      border: 2px solid var(--cyan);
-      background: var(--card-surface);
-      color: var(--text-primary);
+      border: 2px solid #FFFFFF;
+      background: #0A0A0A;
+      color: #FFFFFF;
       cursor: pointer;
       display: flex;
       flex-direction: column;
@@ -125,7 +114,7 @@
     .mic-svg {
       width: 48px;
       height: 48px;
-      fill: var(--cyan);
+      fill: #FFFFFF;
     }
 
     .start-label {
@@ -274,9 +263,9 @@
       gap: 8px;
       padding: 13px 22px;
       border-radius: 14px;
-      border: 1px solid rgba(0, 229, 255, 0.55);
-      background: rgba(18, 26, 53, 0.85);
-      color: var(--cyan);
+      border: 1px solid rgba(255, 255, 255, 0.45);
+      background: #0A0A0A;
+      color: #FFFFFF;
       font-size: 13px;
       font-weight: 600;
       letter-spacing: 0.8px;
@@ -285,8 +274,8 @@
     }
 
     .download-apk-btn:hover {
-      background: rgba(0, 229, 255, 0.12);
-      border-color: var(--cyan);
+      background: rgba(255, 255, 255, 0.12);
+      border-color: #FFFFFF;
       transform: translateY(-1px);
     }
 
@@ -298,8 +287,11 @@
     <!-- 1. INITIAL SCREEN (title + START ENGINE + Download APK) -->
     <section id="initialScreen" class="initial-screen">
       <div>
-        <div class="app-title"><span class="loe-l">L</span><span class="loe-o">O</span><span class="loe-e">E</span></div>
-        <div class="loe-bar"></div>
+        <svg class="app-logo-mark" viewBox="114 155 325 242" role="img" aria-label="LOE">
+          <path fill="#FFFFFF" d="M120,161 L164,161 L158,169 L158,311 L179,294 L179,281 L214,281 L214,319 L124,391 L126,387 L126,169 Z"/>
+          <path fill="#FFFFFF" fill-rule="evenodd" d="M247,161 L308,161 L321,175 L321,307 L274,342 L234,310 L234,175 Z M267,195 L287,195 L287,302 L267,286 Z"/>
+          <path fill="#FFFFFF" d="M338,161 L409,161 L429,174 L429,203 L395,203 L395,195 L375,195 L375,227 L408,227 L408,263 L375,263 L375,292 L398,310 L398,280 L429,280 L429,384 L433,388 L341,314 L343,311 L343,169 Z"/>
+        </svg>
       </div>
       <div class="orb-wrapper">
         <div class="orb-halo"></div>
@@ -338,8 +330,11 @@
     <!-- 3. ACTIVE ENGINE SCREEN (ONLY title + waveform/state + STOP ENGINE) -->
     <section id="activeScreen" class="active-screen hidden">
       <div>
-        <div class="app-title" style="font-size:24px;padding:10px 20px 10px 28px;"><span class="loe-l">L</span><span class="loe-o">O</span><span class="loe-e">E</span></div>
-        <div class="loe-bar" style="width:54px;"></div>
+        <svg class="app-logo-mark compact" viewBox="114 155 325 242" role="img" aria-label="LOE">
+          <path fill="#FFFFFF" d="M120,161 L164,161 L158,169 L158,311 L179,294 L179,281 L214,281 L214,319 L124,391 L126,387 L126,169 Z"/>
+          <path fill="#FFFFFF" fill-rule="evenodd" d="M247,161 L308,161 L321,175 L321,307 L274,342 L234,310 L234,175 Z M267,195 L287,195 L287,302 L267,286 Z"/>
+          <path fill="#FFFFFF" d="M338,161 L409,161 L429,174 L429,203 L395,203 L395,195 L375,195 L375,227 L408,227 L408,263 L375,263 L375,292 L398,310 L398,280 L429,280 L429,384 L433,388 L341,314 L343,311 L343,169 Z"/>
+        </svg>
       </div>
 
       <div class="active-center">

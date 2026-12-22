@@ -1,9 +1,6 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512">
-  <rect width="512" height="512" rx="110" fill="#070B1A"/>
-  <circle cx="256" cy="256" r="188" fill="#0C1226" stroke="#1E3A8A" stroke-width="10"/>
-  <path d="M134 192V318H192" fill="none" stroke="#00E5FF" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-  <path d="M256 192c32 0 44 18 44 63s-12 63-44 63-44-18-44-63 12-63 44-63z" fill="none" stroke="#F1F5F9" stroke-width="26" stroke-linecap="round" stroke-linejoin="round"/>
-  <circle cx="256" cy="255" r="13" fill="#00E5FF"/>
-  <path d="M378 192H324V318H378M324 255H366" fill="none" stroke="#8B5CF6" stroke-width="25" stroke-linecap="round" stroke-linejoin="round"/>
-  <line x1="170" y1="358" x2="342" y2="358" stroke="#00E5FF" stroke-width="12" stroke-linecap="round"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 554 554" width="554" height="554">
+  <rect width="554" height="554" fill="#000000"/>
+  <path fill="#FFFFFF" d="M120,161 L164,161 L158,169 L158,311 L179,294 L179,281 L214,281 L214,319 L124,391 L126,387 L126,169 Z"/>
+  <path fill="#FFFFFF" fill-rule="evenodd" d="M247,161 L308,161 L321,175 L321,307 L274,342 L234,310 L234,175 Z M267,195 L287,195 L287,302 L267,286 Z"/>
+  <path fill="#FFFFFF" d="M338,161 L409,161 L429,174 L429,203 L395,203 L395,195 L375,195 L375,227 L408,227 L408,263 L375,263 L375,292 L398,310 L398,280 L429,280 L429,384 L433,388 L341,314 L343,311 L343,169 Z"/>
 </svg>
